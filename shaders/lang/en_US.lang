@@ -226,6 +226,8 @@ option.END_AMBIENT_R                   = §cRed
 option.END_AMBIENT_G                   = §aGreen
 option.END_AMBIENT_B                   = §9Blue
 option.END_AMBIENT_I                   = Ambient Intensity
+option.END_ECLIPSE_AMBIENT             = Eclipse Brightness
+option.END_ECLIPSE_AMBIENT.comment     = Minimum ambient lighting preserved during a total solar eclipse in the End
 option.BLOCKLIGHT_R                    = §cRed
 option.BLOCKLIGHT_G                    = §aGreen
 option.BLOCKLIGHT_B                    = §9Blue
@@ -511,6 +513,8 @@ option.WATER_BUMPINESS                  = Wave Bumpiness
 option.WATER_BUMPINESS.comment          = Normal intensity and height of water ripples
 option.WATER_SPEED_MULT                 = Wave Speed
 option.WATER_SPEED_MULT.comment         = Speed of water flow and wave animation
+option.WATER_UNDERWATER_BLUR            = Underwater Blur
+option.WATER_UNDERWATER_BLUR.comment    = Soft bloom blur applied while submerged underwater (progressive with distance, 0 disables blur)
 
 option.WATER_ABSORPTION_R              = Red Absorption
 option.WATER_ABSORPTION_G              = Green Absorption

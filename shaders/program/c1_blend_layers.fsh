@@ -512,7 +512,13 @@ void main() {
         fragment_color = mix(fragment_color, comp_water_fog_color, water_fog);
 
 #ifdef BLOOMY_FOG
-        bloomy_fog = (1.0 - water_fog) * 0.08;
+#ifndef WATER_UNDERWATER_BLUR
+#define WATER_UNDERWATER_BLUR 0.15
+#endif
+        float underwater_blur = clamp01(
+            WATER_UNDERWATER_BLUR * mix(0.35, 1.0, water_fog)
+        );
+        bloomy_fog = 1.0 - underwater_blur;
 #endif
     } else {
 #if defined VL || defined LPV_VL

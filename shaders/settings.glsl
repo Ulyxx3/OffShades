@@ -289,10 +289,11 @@ const float wetnessHalflife         = 70.0;
   #define END_LIGHT_G 0.95 // [0.00 0.25 0.50 0.75 1.00]
   #define END_LIGHT_B 0.90 // [0.00 0.25 0.50 0.75 1.00]
   #define END_LIGHT_I 1.15 // [0.00 0.25 0.50 0.75 1.00 1.15 1.25 1.50 2.00]
-  #define END_AMBIENT_R 0.25 // [0.00 0.25 0.50 0.75 1.00]
-  #define END_AMBIENT_G 0.28 // [0.00 0.25 0.50 0.75 1.00]
-  #define END_AMBIENT_B 0.40 // [0.00 0.25 0.50 0.75 1.00]
-  #define END_AMBIENT_I 0.22 // [0.00 0.10 0.22 0.30 0.40 0.50 0.75 1.00]
+  #define END_AMBIENT_R 0.55 // [0.00 0.10 0.20 0.25 0.30 0.40 0.50 0.55 0.60 0.70 0.75 0.80 0.90 1.00]
+  #define END_AMBIENT_G 0.60 // [0.00 0.10 0.20 0.25 0.30 0.40 0.50 0.55 0.60 0.70 0.75 0.80 0.90 1.00]
+  #define END_AMBIENT_B 0.85 // [0.00 0.10 0.20 0.25 0.30 0.40 0.50 0.60 0.70 0.75 0.80 0.85 0.90 1.00]
+  #define END_AMBIENT_I 0.35 // [0.00 0.10 0.20 0.25 0.30 0.35 0.40 0.50 0.60 0.75 1.00 1.25 1.50]
+  #define END_ECLIPSE_AMBIENT 0.85 // [0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.85 0.90 0.95 1.00]
 
 // -------------------------
 //   Fog & Atmosphere (OW)
@@ -383,6 +384,7 @@ const float wetnessHalflife         = 70.0;
   #define REFRACTION_WATER_ONLY 2
   #define WATER_REFRACTION REFRACTION_ALL // [REFRACTION_OFF REFRACTION_ALL REFRACTION_WATER_ONLY]
   #define WATER_REFRACTION_INTENSITY 1.00 // [0.00 0.25 0.50 0.75 1.00 1.25 1.50 2.00]
+  #define WATER_UNDERWATER_BLUR 0.15 // [0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00]
 
   #define WATER_ABSORPTION_R 0.39 // [0.00 0.10 0.20 0.30 0.39 0.50 0.75 1.00]
   #define WATER_ABSORPTION_G 0.14 // [0.00 0.05 0.10 0.14 0.25 0.50 0.75 1.00]

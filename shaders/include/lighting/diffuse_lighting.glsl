@@ -245,6 +245,9 @@ vec3 get_diffuse_lighting(
     // Brighten + desaturate nether ambient
     skylight = 16.0 * directional_lighting *
         mix(skylight, vec3(dot(skylight, luminance_weights_rec2020)), 0.5);
+#elif defined WORLD_END
+    // Preserve 3D block face readability in shadows and during total eclipse
+    skylight *= directional_lighting;
 #endif
 
     lighting += skylight * get_skylight_falloff(light_levels.y);

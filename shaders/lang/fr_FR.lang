@@ -60,6 +60,8 @@ option.END_LENS_FLARE                   = Lens Flare Anamorphique
 option.END_LENS_FLARE.comment           = Reflets de lentille cinématographiques et rayonnements bleus de l'End.
 option.END_LENS_FLARE_INTENSITY         = Intensité du Lens Flare
 option.END_LENS_FLARE_INTENSITY.comment = Puissance lumineuse des reflets de lentille.
+option.END_ECLIPSE_AMBIENT              = Luminosité en Éclipse
+option.END_ECLIPSE_AMBIENT.comment      = Part de la lumière ambiante conservée pendant une éclipse solaire totale dans l'End.
 
 option.SATURN_REVOLUTION_TIME          = Période d'orbite Saturne
 option.SATURN_REVOLUTION_TIME.comment  = Temps nécessaire pour accomplir une révolution complète (360°) dans les anneaux autour de Saturne.
@@ -120,6 +122,8 @@ option.WATER_BUMPINESS                  = Relief des Vagues
 option.WATER_BUMPINESS.comment          = Rugosité et hauteur des ondulations de la surface.
 option.WATER_SPEED_MULT                 = Vitesse du Courant
 option.WATER_SPEED_MULT.comment         = Vitesse d'écoulement et d'animation des vagues.
+option.WATER_UNDERWATER_BLUR            = Flou Sous-Marin
+option.WATER_UNDERWATER_BLUR.comment    = Intensité du flou atmosphérique sous l'eau (léger au premier plan et progressif avec la distance, 0 pour désactiver).
 
 # Éclairage & Ombres
 option.COLORED_LIGHTS                   = Éclairage Coloré (Colored Lights)
