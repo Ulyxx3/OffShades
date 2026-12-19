@@ -13,7 +13,9 @@
 
 layout(location = 0) out vec4 damage_overlay;
 
-#ifdef USE_SEPARATE_ENTITY_DRAWS
+#if MC_VERSION >= 260300
+/* RENDERTARGETS: 13 */
+#elif defined USE_SEPARATE_ENTITY_DRAWS
 /* RENDERTARGETS: 0 */
 #else
 /* RENDERTARGETS: 3 */
@@ -47,7 +49,12 @@ void main() {
         discard;
     }
 
-#ifdef USE_SEPARATE_ENTITY_DRAWS
+#if MC_VERSION >= 260300
+    vec3 linear_overlay = srgb_eotf_inv(clamp01(2.0 * damage_overlay.rgb));
+    float luma = dot(linear_overlay, luminance_weights_rec709);
+    float alpha = clamp01((1.0 - luma) * damage_overlay.a);
+    damage_overlay = vec4(vec3(0.0), alpha);
+#elif defined USE_SEPARATE_ENTITY_DRAWS
     damage_overlay.rgb =
         0.5 * srgb_eotf_inv(2.0 * damage_overlay.rgb) * rec709_to_rec2020;
     damage_overlay.a = 1.0;
