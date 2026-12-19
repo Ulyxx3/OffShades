@@ -1,0 +1,49 @@
+# Personnalisation & Traductions
+
+OffShades utilise les fichiers `.properties` standards d'Iris/OptiFine pour ajouter le support de blocs moddés ou traduire les menus sans toucher au code GLSL.
+
+## Ajouter des blocs moddés (`shaders/block.properties`)
+
+Ouvre `shaders/block.properties` pour attribuer des identifiants aux comportements spéciaux du shader :
+
+### Végétation animée par le vent
+
+| ID de catégorie | Comportement |
+| :---: | :--- |
+| `10016` | Moitié inférieure des hautes plantes |
+| `10017` | Moitié supérieure des hautes plantes |
+| `10018` | Plantes au sol, fleurs et cultures |
+| `10019` | Feuillages (balancement doux au vent) |
+
+Ajoute l'identifiant du bloc séparé par un espace sur la ligne correspondante, par exemple :
+
+```properties
+block.10018 = minecraft:short_grass mymod:custom_flower
+```
+
+Autres fichiers de propriétés dans `shaders/` :
+
+- **`shaders/entity.properties`** — classification matérielle/émissive des entités.
+- **`shaders/item.properties`** — couleurs et intensités d'éclairage dynamique tenu en main (`HANDHELD_LIGHTING` et `COLORED_LIGHTS`).
+
+## Traductions (`shaders/lang/`)
+
+OffShades embarque **9 fichiers de langue** :
+
+| Langue | Fichier |
+| :--- | :--- |
+| Anglais (US) | `shaders/lang/en_US.lang` |
+| Français (FR) | `shaders/lang/fr_FR.lang` |
+| Espagnol (MX) | `shaders/lang/es_MX.lang` |
+| Estonien (EE) | `shaders/lang/et_EE.lang` |
+| Italien (IT) | `shaders/lang/it_IT.lang` |
+| Néerlandais (NL) | `shaders/lang/nl_NL.lang` |
+| Russe (RU) | `shaders/lang/ru_RU.lang` |
+| Chinois (Simplifié) | `shaders/lang/zh_CN.lang` |
+| Chinois (Traditionnel) | `shaders/lang/zh_TW.lang` |
+
+Pour compléter ou ajouter une traduction :
+
+1. Copie les clés manquantes depuis `shaders/lang/en_US.lang`.
+2. Traduis `option.<KEY>`, `option.<KEY>.comment` et `value.<KEY>.<VAL>`.
+3. Ouvre une pull request sur [GitHub](https://github.com/Ulyxx3/OffShades).

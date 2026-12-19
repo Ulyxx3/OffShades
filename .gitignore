@@ -13,3 +13,8 @@ inspiration_shaders/
 
 # Logs
 *.log
+
+# Docs / Nextra build artifacts
+docs/node_modules/
+docs/.next/
+docs/out/

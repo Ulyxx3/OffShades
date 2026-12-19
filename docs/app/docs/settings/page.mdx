@@ -1,0 +1,76 @@
+import { Callout } from 'nextra/components'
+
+# Settings Reference
+
+This page mirrors the exact in-game menu structure from `shaders/shaders.properties`. All defaults come directly from `shaders/settings.glsl`.
+
+<Callout type="info">
+  You can adjust settings either in-game under **Shader Pack Settings** or by editing `shaders/settings.glsl` directly (comment/uncomment `#define` lines for toggles, or edit numeric values for sliders).
+</Callout>
+
+## World
+
+| Option | Default | Description |
+| :--- | :---: | :--- |
+| `WAVING_PLANTS` / `WAVING_LEAVES` | On / On | Wind animation for foliage and leaves |
+| `EDGE_HIGHLIGHT` / `EDGE_HIGHLIGHT_SCALE` | Off / `16.0` | Subtle block edge highlighting |
+| `SLANTED_RAIN` | On | Angled atmospheric rain streaks |
+| `RAIN_OPACITY` / `SNOW_OPACITY` | `0.25` / `0.75` | Precipitation opacity |
+| `MOON_PHASE_AFFECTS_BRIGHTNESS` | On | Scales night brightness with moon phase |
+| `DESERT_SANDSTORM` | On | Atmospheric dust storms in desert biomes |
+| `SEA_LEVEL` | `63.0` | `-60.0` (modern superflat), `4.0` (pre-1.18), `63.0` (normal) |
+| `RANDOM_WEATHER_VARIATION` / `BIOME_WEATHER_VARIATION` | On / On | Dynamic weather temperature, humidity, and wind |
+
+## Lighting
+
+- **Shadows**: `SHADOW`, `SHADOW_PCF`, `SHADOW_COLOR`, `SHADOW_VPS`, `SHADOW_SSRT` (`SHADOW_SSRT_STEPS=10`), `shadowMapResolution` (`2048`), `shadowDistance` (`128.0`), `sunPathRotation` (`-35.0`), `SHADOW_PENUMBRA_SCALE` (`1.0`), `ENTITY_SHADOWS`, `BLOCK_ENTITY_SHADOWS`, `PIXELATED_SHADOWS` (`16`).
+- **Ambient Occlusion**: `SHADER_AO` (`SSAO` default, or `None` / `GTAO`), `VANILLA_AO`, `SSAO_STEPS` (`12`), `SSAO_RADIUS` (`2.0`), `GTAO_SLICES` (`2`), `GTAO_HORIZON_STEPS` (`3`).
+- **Colored Lights (Iris only)**: `COLORED_LIGHTS`, `COLORED_LIGHTS_VANILLA_LIGHTMAP_CONTRIBUTION`, `VOXEL_VOLUME_SIZE` (`128` High / `256` Extreme), `VOXEL_VOLUME_CENTER`.
+- **Light Sources**: `SUN_I`, `MOON_R/G/B/I`, `BLOCKLIGHT_R/G/B/I`, `SKYLIGHT_I`, `BOUNCED_LIGHT_I`, `CAVE_LIGHTING_I`, `HANDHELD_LIGHTING` (`1.00`), `CLOUD_SHADOWS` (`0.80`).
+
+## Sky & Clouds
+
+- **Clouds**: `VOLUMETRIC_CLOUDS`, `CLOUD_ALTITUDE`, `CLOUD_THICKNESS`, `CLOUD_ROUNDNESS`, `CLOUD_SPEED`, `CLOUD_SAMPLES`, `BLOCKY_CLOUDS`.
+- **Crepuscular Rays**: `CREPUSCULAR_RAYS`, `CREPUSCULAR_RAYS_INTENSITY`, `CREPUSCULAR_RAYS_STEPS_HORIZON`, `CREPUSCULAR_RAYS_STEPS_ZENITH`.
+- **Aurora & Stars**: `AURORA_NORMAL`, `AURORA_SNOW`, `AURORA_BRIGHTNESS`, `AURORA_FREQUENCY`, `AURORA_CLOUD_LIGHTING`, `AURORA_GROUND_LIGHTING`, `STARS`, `STARS_INTENSITY`, `STARS_COVERAGE`, `GALAXY`, `GALAXY_INTENSITY`.
+- **Celestial**: `VANILLA_SUN`, `VANILLA_MOON`, `SUN_ANGULAR_RADIUS`, `MOON_ANGULAR_RADIUS`, `SKY_GROUND`, `LIGHTNING_FLASH`, `RAINBOWS`.
+
+## Fog
+
+- `VL` (default On), `OVERWORLD_FOG_INTENSITY` (`0.50`), `AIR_FOG_COLORED_LIGHT_SHAFTS`, `BORDER_FOG`, `CAVE_FOG`, `BLOOMY_FOG`, `BLOOMY_FOG_INTENSITY`.
+- `LPV_VL` (volumetric colored blocklight shafts), `LPV_VL_STEPS` (`24`), per-dimension intensities (`LPV_VL_INTENSITY_OVERWORLD/UNDERGROUND/NETHER/END`).
+- Detailed Rayleigh & Mie scattering color/density/falloff submenus (`[fog_rlh]`, `[fog_mie]`).
+
+## Nether & End
+
+| Option | Default | Description |
+| :--- | :---: | :--- |
+| `NETHER_VL` | Off *(On in High+)* | 3D volumetric smoke plumes |
+| `NETHER_SMOKE_STEPS` / `STRENGTH` / `SPEED` | `18` / `1.00` / `1.00` | Smoke quality, opacity, and drift speed |
+| `NETHER_FOG_INTENSITY` | `1.00` | Overall Nether fog strength |
+| `NETHER_USE_BIOME_COLOR` | On | Automatic per-biome color extraction |
+| `END_COSMIC_SKY` | On | Saturn & cosmic void skybox |
+| `END_PLANETS` / `END_ORBITS` | On / On | Full solar system & orbital lines |
+| `END_LENS_FLARE` / `END_LENS_FLARE_INTENSITY` | On / `1.00` | Anamorphic solar flare with depth occlusion |
+| `SATURN_REVOLUTION_TIME` / `PLANETS_REVOLUTION_TIME` | `300` / `120` | Orbit periods in seconds |
+| `END_ECLIPSE_AMBIENT` | `0.85` | Minimum ambient lighting during total eclipses |
+| `END_AMBIENT_R/G/B/I` | `0.55 / 0.60 / 0.85 / 0.35` | End ambient color & intensity |
+
+## Water
+
+| Option | Default | Description |
+| :--- | :---: | :--- |
+| `WATER_BUMPINESS` / `WATER_SPEED_MULT` | `0.75` / `1.00` | Wave height and animation speed |
+| `WATER_FOAM` / `WATER_PARALLAX` | On / On | Contact foam and wave parallax |
+| `WATER_CAUSTICS` / `WATER_CAUSTICS_INTENSITY` | On / `1.00` | Animated seabed caustics |
+| `SNELLS_WINDOW` | On | Underwater refracted sky opening |
+| `WATER_TEXTURE` | `HIGHLIGHT_UNDERGROUND` | Vanilla water texture blend mode |
+| `WATER_REFRACTION` / `WATER_REFRACTION_INTENSITY` | `ALL` / `1.00` | Background refraction mode & strength |
+| `WATER_UNDERWATER_BLUR` | `0.15` | Progressive underwater bloom blur (`0.00` disables) |
+| `WATER_ABSORPTION_R/G/B` & `WATER_SCATTERING` | `0.39 / 0.14 / 0.07 / 0.01` | Water optical tint |
+
+## Materials, Post-Processing & Misc
+
+- **Materials**: `NORMAL_MAPPING`, `SPECULAR_MAPPING`, `POM` (`POM_DEPTH`, `POM_SAMPLES`, `POM_SHADOW`), `TEXTURE_FORMAT`, `EMISSION_STRENGTH`, `DIRECTIONAL_LIGHTMAPS`, `HARDCODED_SPECULAR/EMISSION/SSS`, `RAIN_PUDDLES`, `ENVIRONMENT_REFLECTIONS`, `SKY_REFLECTIONS`, `SSR_*`.
+- **Post-Processing**: `BLOOM` (`1.00`), `DOF`, `MOTION_BLUR`, `TAA`, `FXAA`, `TAAU` (`TAAU_RENDER_SCALE`), `CAS` (`CAS_INTENSITY`), `VIGNETTE`, color grading (`tonemap`, brightness/contrast/saturation/white balance, `PURKINJE_SHIFT`), auto/manual exposure (`HISTOGRAM_*`).
+- **Misc**: **Distant Horizons** (`DH_OVERDRAW_DISTANCE`, `DH_OVERDRAW_FADE_LENGTH`, `NOISE_ON_DH_TERRAIN`), `BOX_MODE` (block selection outline), `DISTANCE_VIEW`, `FANCY_NETHER_PORTAL`, `CUSTOM_SKY`, `ENCHANTMENT_GLINT_BRIGHTNESS`, `TONEMAP_COMPARISON`, `WHITE_WORLD`, `DEBUG_VIEW`.

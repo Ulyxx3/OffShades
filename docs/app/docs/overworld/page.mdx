@@ -1,0 +1,37 @@
+# Overworld, Sky & Water
+
+The Overworld combines **Photon v1.3b** physical atmospheric lighting with **Complementary Reimagined** volumetric clouds and clear, semi-realistic water.
+
+![OffShades Sunset Horizon](/assets/sunset_original.png)
+
+## Sky, Atmosphere & Weather
+
+- **Physical Rayleigh & Mie Scattering**: Warm golden-hour horizons, crisp daylight blues, and balanced twilight transitions configured via `AIR_FOG_RAYLEIGH_*` and `AIR_FOG_MIE_*`.
+- **Dynamic Weather & Biomes**: `RANDOM_WEATHER_VARIATION` and `BIOME_WEATHER_VARIATION` shift fog density, tint, and wind based on temperature, humidity, and biome (Arid, Snowy, Taiga, Jungle, Swamp).
+- **Desert Sandstorms**: `DESERT_SANDSTORM` triggers atmospheric dust storms in arid biomes.
+- **Auroras & Rainbows**: Configurable polar auroras (`AURORA_NORMAL`, `AURORA_SNOW`) with cloud/ground bounce lighting, plus rain-triggered rainbows (`RAINBOWS`).
+- **Overcast Rain Desaturation**: Rain dims underwater godrays and desaturates the sky and sun naturally.
+
+![OffShades Day Lighting](/assets/day.png)
+
+## Volumetric Box Clouds
+
+Integrated in `shaders/include/sky/clouds_reimagined.glsl` and rendered by `d1_clouds.fsh`:
+
+- **Cubic Geometric Identity**: Slightly volumetric yet strictly blocky clouds matching Minecraft's silhouette.
+- **Synchronized Sky Map Reflections**: `d0_sky_map.fsh` (`colortex4`) mirrors the exact Reimagined clouds onto water and specular surfaces.
+- **World-Space Cloud Shadows**: `cloud_shadows.glsl` evaluates shadows directly in world space from `gaux4` (`cloud-water.png`), eliminating jagged edges and shimmering when moving.
+
+Key options: `VOLUMETRIC_CLOUDS`, `CLOUD_ALTITUDE`, `CLOUD_THICKNESS`, `CLOUD_ROUNDNESS`, `CLOUD_SPEED`, `CLOUD_SAMPLES`, `CLOUD_SHADOWS`, `CLOUD_SHADOWS_INTENSITY`.
+
+## Water & Underwater Atmosphere
+
+Inspired by Complementary Reimagined while preserving crisp reflections:
+
+- **Surface Waves & Parallax**: Multi-octave ripples (`WATER_BUMPINESS`, `WATER_SPEED_MULT`, `WATER_PARALLAX`), contact foam (`WATER_FOAM`), and selective vanilla texture detail (`WATER_TEXTURE`).
+- **Snell's Window**: Looking up from underwater shows an animated refracted window to the sky without ghosting entities.
+- **Reflections & Refraction**: Crisp SSR reflections (`ENVIRONMENT_REFLECTIONS`), background refraction (`WATER_REFRACTION`), and 1:1 color fidelity without muddy low-res fog subtraction.
+- **Underwater Caustics & Godrays**: Animated caustics projected onto seabeds (`shadow.fsh`, `WATER_CAUSTICS`) and volumetric light shafts (`water_fog_vl.glsl`).
+- **Underwater Blur (`v0.2.1`)**: New `WATER_UNDERWATER_BLUR` slider (default `0.15`) applies subtle distance-based bloom softening underwater. Set to `0.00` for crystal-clear vision.
+
+![OffShades Lush Caves Water](/assets/lush_cave.png)

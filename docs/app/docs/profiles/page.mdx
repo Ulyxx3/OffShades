@@ -1,0 +1,49 @@
+import { Callout } from 'nextra/components'
+
+# Quality Profiles & Performance
+
+OffShades provides **4 built-in profiles** defined in `shaders/shaders.properties`, mapping to `INFO=0..3`.
+
+## Profile Comparison
+
+Values below are taken directly from `shaders/shaders.properties`:
+
+| Setting | Potato (`INFO=0`) | Medium (`INFO=1`) | High (`INFO=2`) | Extreme (`INFO=3`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `shadowMapResolution` | `1024` | `2048` | `2048` | `4096` |
+| `shadowDistance` | `64.0` | `128.0` | `192.0` | `384.0` |
+| `SHADOW_VPS` (soft penumbra) | Off | On | On | On |
+| `SHADOW_SSRT` (contact shadows) | Off | Off | On (`10` steps) | On (`16` steps) |
+| `ENTITY_SHADOWS` | Off | On | On | On |
+| `BLOCK_ENTITY_SHADOWS` | Off | Off | Off | On |
+| `ENVIRONMENT_REFLECTIONS` | Off | On | On | On (`SSR_RAY_COUNT=8`) |
+| `SHADER_AO` | SSAO (`6` steps) | SSAO (`12` steps) | GTAO (`2×3`) | GTAO (`4×4`) |
+| `VL` (Overworld volumetric fog) | Off | On | On | On |
+| `CREPUSCULAR_RAYS` | Off | Off | On | On |
+| `LPV_VL` (volumetric blocklight) | Off | Off | Off | On (`32` steps) |
+| `CLOUD_SAMPLES` | `8` | `14` | `18` | `28` |
+| `CLOUD_SHADOWS` | Off | On | On | On |
+| `WATER_BUMPINESS` | `0.50` | `0.75` | `1.00` | `1.00` |
+| `WATER_CAUSTICS_INTENSITY` | `0.50` | `1.00` | `1.00` | `1.50` |
+| `WATER_REFRACTION` | Off | On | On | On |
+| `WATER_FOAM` | Off | On | On | On |
+| `NETHER_VL` (3D smoke) | Off | Off | On (`18` steps) | On (`28` steps) |
+| `COLORED_LIGHTS` (LPV) | Off | Off | On (`128`) | On (`256`) |
+| `END_LENS_FLARE` | Off | On | On | On |
+| `END_ORBITS` / `END_PLANETS` | Off / Off | On / Off | On / On | On / On |
+| `POM` (Parallax Occlusion) | Off | Off | Off | On |
+| `BLOOM_INTENSITY` | `0.75` | `1.00` | `1.00` | `1.00` |
+
+## Biggest Performance Knobs
+
+If you want to gain FPS while staying on **High** or **Medium**, adjust these first:
+
+1. **`shadowDistance` & `shadowMapResolution`**: Dropping `shadowDistance` from `192` to `128` or `96` significantly reduces vertex cost in dense forests.
+2. **`COLORED_LIGHTS` & `VOXEL_VOLUME_SIZE`**: Voxel floodfill (`lpv/floodfill.csh`) adds GPU compute cost every frame; disable it or keep `VOXEL_VOLUME_SIZE=128` on mid-range GPUs.
+3. **`SHADER_AO`**: Switching from **GTAO** (`2`) to **SSAO** (`1`) or lowering `GTAO_SLICES` frees substantial fragment bandwidth.
+4. **`NETHER_VL` / `LPV_VL`**: Reduce `NETHER_SMOKE_STEPS` or `LPV_VL_STEPS` if fog passes feel heavy.
+5. **`TAAU` (Temporal Upscaling)**: Enable `TAAU` and lower `TAAU_RENDER_SCALE` under **Post-Processing** for a strong FPS boost with sharp reconstruction.
+
+<Callout type="tip">
+  **Sweet Spot for Most GPUs:** Start with **Medium** and enable `COLORED_LIGHTS` (with `VOXEL_VOLUME_SIZE=128`) or `NETHER_VL` selectively if you have extra GPU headroom.
+</Callout>

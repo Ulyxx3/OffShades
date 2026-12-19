@@ -1,0 +1,78 @@
+import { Callout, Steps, Tabs } from 'nextra/components'
+
+# Installation & Compatibility
+
+## System Requirements
+
+| Requirement | Supported | Notes |
+| :--- | :--- | :--- |
+| **Minecraft** | Java Edition **1.20+** | Includes guards for `MC_VERSION >= 12102`, `260100`, and `260300` |
+| **Shader Loader** | **Iris Shaders 1.7+** *(recommended)* or OptiFine | Colored Lights (`LPV`) require Iris `CUSTOM_IMAGES` |
+| **GPU / OpenGL** | **OpenGL 4.0+** compliant GPU | Compute shaders used for LPV & sky spherical harmonics |
+| **LOD Mods** | **Distant Horizons** & **Voxy** | Dedicated shaders included (`dh_*`, `voxy_*`) |
+
+<Callout type="warning">
+  **Iris vs OptiFine:** While OffShades works with OptiFine, **Iris Shaders** is strongly recommended for best performance, full Distant Horizons / Voxy support, `COLORED_LIGHTS` (LPV voxel lighting), and proper `ENTITY_TRANSLUCENT` / `CUSTOM_IMAGES` features.
+</Callout>
+
+## Step-by-Step Setup
+
+<Steps>
+### Download the Release
+
+Grab the clean packaged archive **`OffShades_0.2.1.zip`** from the [GitHub Releases page](https://github.com/Ulyxx3/OffShades/releases/download/0.2.1/OffShades_0.2.1.zip).
+
+Do **not** download the raw repository zip for gameplay, as it contains website documentation files.
+
+### Place the Zip in `shaderpacks/`
+
+Copy `OffShades_0.2.1.zip` directly (no extraction required) into your Minecraft `shaderpacks` folder:
+
+<Tabs items={['Windows', 'Linux', 'macOS']}>
+  <Tabs.Tab>
+    ```text
+    %appdata%\.minecraft\shaderpacks\
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```text
+    ~/.minecraft/shaderpacks/
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```text
+    ~/Library/Application Support/minecraft/shaderpacks/
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+### Activate In-Game
+
+Launch Minecraft with Iris (or OptiFine) and navigate to:
+
+`Options` → `Video Settings` → `Shader Packs` → **OffShades**
+
+Click **Apply** and optionally pick a preset under **Shader Pack Settings**.
+</Steps>
+
+## LOD Distance Mods
+
+### Distant Horizons
+
+OffShades ships native `dh_terrain` and `dh_water` shader programs. Tune blending in `Misc` → `Distant Horizons`:
+
+- `DH_OVERDRAW_DISTANCE` — controls overlap between vanilla chunks and DH LODs.
+- `DH_OVERDRAW_FADE_LENGTH` — smooth fade length at the boundary.
+- `NOISE_ON_DH_TERRAIN` — adds subtle procedural grain so distant LOD blocks match nearby terrain.
+
+### Voxy
+
+Native Voxy integration is provided via `shaders/program/voxy.json`, `voxy_opaque.glsl`, and `voxy_translucent.glsl`.
+
+## Installing from Source (Development)
+
+```bash
+git clone https://github.com/Ulyxx3/OffShades.git
+```
+
+Place or symlink the repository root (containing `shaders/` and `pack.mcmeta`) into your `shaderpacks/` directory.

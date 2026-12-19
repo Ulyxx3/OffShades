@@ -4,6 +4,14 @@
 
 > A custom Minecraft shaderpack built from scratch — blending the vanilla-faithful style of **Complementary Reimagined** with the atmospheric richness of **Photon Shaders**.
 
+<p align="center">
+  <a href="https://ulyxx3.github.io/OffShades/"><strong>Website</strong></a> ·
+  <a href="https://ulyxx3.github.io/OffShades/docs/"><strong>Documentation (EN)</strong></a> ·
+  <a href="https://ulyxx3.github.io/OffShades/fr/docs/"><strong>Documentation (FR)</strong></a> ·
+  <a href="https://ulyxx3.github.io/OffShades/gallery/"><strong>Gallery</strong></a> ·
+  <a href="https://github.com/Ulyxx3/OffShades/releases/latest"><strong>Latest Release</strong></a>
+</p>
+
 OffShades is an experimental shaderpack focused on warm skies, readable vanilla-style terrain, and atmospheric lighting without losing Minecraft's identity.
 
 ## Artistic Direction

@@ -1,0 +1,85 @@
+# Shader Pipeline & Architecture
+
+OffShades is built on a modular **Photon v1.3b** deferred pipeline with per-dimension program overrides and shared GLSL includes.
+
+## Directory Layout
+
+```text
+OffShades/
+├── pack.mcmeta
+├── LICENSE
+├── README.md
+└── shaders/
+    ├── settings.glsl         # User-configurable toggles & sliders
+    ├── shaders.properties    # Profiles, GUI menus, buffers, blending, features
+    ├── block.properties      # Block material/waving/emissive IDs
+    ├── entity.properties     # Entity IDs
+    ├── item.properties       # Handheld light item IDs
+    ├── image/                # Animation & cloud textures (incl. cloud-water.png)
+    ├── lang/                 # 9 localization files (en_US, fr_FR, ...)
+    ├── include/              # Shared GLSL modules
+    │   ├── fog/              # Analytic/raymarched OW, water_fog_vl, nether_fog_vl, end_fog_vl
+    │   ├── lighting/         # AO (SSAO/GTAO), BSDF, shadows (PCSS/SSRT), LPV, colors
+    │   ├── sky/              # clouds_reimagined, end_cosmic_sky, lens_flare, atmosphere
+    │   ├── surface/          # Water waves, normals, material helpers
+    │   ├── post_processing/  # Color grading, bloom, tonemaps
+    │   ├── utility/          # Math, color space, encoding, sampling
+    │   ├── vertex/           # Waving & displacement helpers
+    │   └── weather/          # Dynamic weather variation
+    ├── program/              # Core shader stages (.vsh/.fsh/.csh)
+    │   └── lpv/              # setup.csh & floodfill.csh
+    ├── world0/               # Overworld entrypoints
+    ├── world-1/              # Nether entrypoints (WORLD_NETHER)
+    └── world1/               # End entrypoints (WORLD_END)
+```
+
+## Render Pipeline Order
+
+```text
+Shadow Pass
+  └── shadow.vsh / shadow.fsh (depth, colored shadows, water caustics)
+
+Voxel / LPV Compute (when COLORED_LIGHTS is enabled on Iris)
+  └── lpv/setup.csh → lpv/floodfill.csh
+
+Geometry (GBuffers)
+  ├── gbuffers_all_solid        (terrain, entities, procedural Nether lava)
+  ├── gbuffers_all_translucent  (water, glass, stained translucents)
+  ├── gbuffers_armor_glint      (MC 26.1+ compatible)
+  ├── gbuffers_damagedblock     (MC 26.3+ colortex13 path)
+  ├── gbuffers_basic / skytextured / weather
+  ├── dh_terrain / dh_water     (Distant Horizons)
+  └── voxy_opaque / voxy_translucent (Voxy)
+
+Deferred Passes
+  ├── d0_sky_map                (sky & clouds reflection map)
+  ├── p0_clouds_prep            (cloud prep)
+  ├── d1_clouds                 (Complementary Reimagined volumetric clouds)
+  ├── d2_clouds_upscaling       (cloud upscaling)
+  ├── d3_ao                     (SSAO / GTAO)
+  ├── d4a_generate_sky_sh       (spherical harmonics sky irradiance)
+  └── d4_deferred_shading       (main PBR lighting, shadows, lava shoreline rim)
+
+Composite & Post-Processing
+  ├── c0_vl                     (Overworld/Water/Nether/End volumetric fog)
+  ├── c1_blend_layers           (translucents, water fog, underwater blur, End lens flare)
+  ├── c2_dof                    (Depth of Field)
+  ├── c3_taau_prep              (TAAU prep)
+  ├── c4_taa_exposure           (TAA / TAAU + histogram auto-exposure)
+  ├── c5..c10_bloom_downsample  (bloom mip pyramid)
+  ├── c11_bloom_merge_buffers
+  ├── c12..c13_bloom_gaussian   (separable blur)
+  ├── c14_color_grading         (bloom mix, Nether boost, Purkinje, tonemap, grading)
+  ├── c15_fxaa                  (FXAA)
+  ├── c16_motion_blur           (Motion blur)
+  ├── c17_copy_ao               (AO history copy)
+  └── final                     (CAS sharpening, final output)
+```
+
+## Minecraft Version Guards
+
+OffShades uses `#if MC_VERSION` preprocessor checks to stay compatible across Minecraft releases:
+
+- `MC_VERSION >= 12102` — modern uniform/rendering adjustments in `shaders.properties`.
+- `MC_VERSION >= 260100` — armor glint and `gbuffers_skytextured` compatibility.
+- `MC_VERSION >= 260300` — dedicated `colortex13` render target and blend mode for `gbuffers_damagedblock` (block-breaking crack overlay).

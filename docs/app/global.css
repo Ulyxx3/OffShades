@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@variant dark (&:where(.dark *));
+
+@theme {
+  --animate-fade-in: fadeIn 0.3s ease-in;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+.offshades-brand-mark {
+  font-family: var(--font-akira), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.06em;
+  font-weight: 900;
+}
+
+article img,
+article video {
+  @apply rounded-xl mt-6 shadow-lg border border-black/10 dark:border-white/10;
+}
+
+kbd {
+  @apply rounded-md px-2 py-0.5 mx-0.5 text-sm font-semibold border;
+  background-color: theme('colors.gray.100');
+  color: theme('colors.gray.800');
+  border-color: theme('colors.gray.200');
+
+  .dark & {
+    background-color: theme('colors.neutral.800');
+    color: theme('colors.neutral.200');
+    border-color: theme('colors.neutral.700');
+  }
+}
+
+.nextra-callout {
+  @apply pt-3 pb-4;
+
+  > div:first-child {
+    @apply px-3;
+  }
+
+  > div:nth-child(2) {
+    @apply mt-0.5;
+  }
+}
+
+.lucide {
+  stroke-width: 1.75px;
+}

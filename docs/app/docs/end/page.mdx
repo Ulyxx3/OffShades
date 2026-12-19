@@ -1,0 +1,36 @@
+# The End & Solar System
+
+The End (`world1` / `WORLD_END`) draws inspiration from **IterationT / IterationRP**, placing the floating End islands inside the ring plane of a ringed gas giant surrounded by a full solar system.
+
+![OffShades End Cosmic Sky & End City](/assets/end_city.png)
+
+## Saturn Ring-Plane Perspective
+
+Implemented in `shaders/include/sky/end_cosmic_sky.glsl`:
+
+- **Observer Inside the Rings**: Positioned near the orbital ring plane (~35,000 km from Saturn, rings spanning 31,000–53,000 km) so the icy rings sweep across the horizon.
+- **Gas Giant & Rings**: Banded golden-amber cloud layers, polar vortex, Lommel-Seeliger/Chandrasekhar scattering, Cassini and Encke gaps, and forward/backward Mie scattering on icy particles.
+- **Bidirectional Shadows**: Saturn casts a curved shadow across its rings, and the rings cast sharp bands across the planet's clouds.
+- **Deep Space Starfield**: 3D cellular blackbody-colored stars (`3600 K`–`9500 K`) fully occluded behind Saturn and dense ring regions.
+
+## Radiant Sun & Anamorphic Lens Flare
+
+- **Solar Disk**: Animated plasma granulation, magnetic filaments, Eddington limb darkening, and tight corona.
+- **Lens Flare (`shaders/include/sky/lens_flare.glsl`)**: Integrated in `c1_blend_layers.fsh` with anamorphic horizontal streaks, chromatic RGB ghost orbs, and diffraction rings. Real-time `depthtex0` occlusion hides the flare smoothly behind obsidian pillars and islands.
+- Tunable with `END_LENS_FLARE` and `END_LENS_FLARE_INTENSITY`.
+
+## Solar System & Planetary Eclipses
+
+Enable or disable planetary bodies and Keplerian orbital paths using `END_PLANETS` and `END_ORBITS`:
+
+- **7 Additional Planets**: Mercury, Venus, Earth (with Moon & Rayleigh limb), Mars, Jupiter (Great Red Spot), Uranus, and Neptune, each rendered with realistic illumination phases.
+- **Orbital Ellipses**: Subtle anti-aliased Keplerian trajectory lines with controllable speeds (`SATURN_REVOLUTION_TIME`, `PLANETS_REVOLUTION_TIME`).
+- **Real Solar Eclipses**: Inner planets (Mercury, Venus, Earth + Moon) periodically transit in front of the sun, dimming direct End sunlight.
+
+### Eclipse Brightness (`v0.2.1`)
+
+To prevent total eclipses from turning the End pitch black, **`v0.2.1`** introduces:
+
+- **`END_ECLIPSE_AMBIENT`** (default `0.85`, range `0.10`–`1.00`): Minimum fraction of End ambient lighting preserved during a total solar eclipse.
+- **Brighter Default End Ambient**: `END_AMBIENT_R=0.55`, `END_AMBIENT_G=0.60`, `END_AMBIENT_B=0.85`, `END_AMBIENT_I=0.35`.
+- **Directional End Skylight**: Preserves 3D block face separation in shadows and during eclipses (`diffuse_lighting.glsl`).

@@ -1,0 +1,36 @@
+# L'End & Système Solaire
+
+L'End (`world1` / `WORLD_END`) s'inspire d'**IterationT / IterationRP** et place les îles de l'End à l'intérieur même du plan des anneaux d'une géante gazeuse entourée d'un système solaire complet.
+
+![Ciel cosmique de l'End OffShades](/assets/end_city.png)
+
+## Perspective dans les anneaux de Saturne
+
+Implémenté dans `shaders/include/sky/end_cosmic_sky.glsl` :
+
+- **Observateur dans le plan des anneaux** : positionné à ~35 000 km de Saturne (anneaux de 31 000 à 53 000 km), la ceinture glacée traverse tout l'horizon.
+- **Planète & Anneaux** : bandes nuageuses dorées/ambrées, vortex polaire, diffusion de Lommel-Seeliger/Chandrasekhar, divisions de Cassini et d'Encke, et diffusion de Mie sur les particules de glace.
+- **Ombres croisées bidirectionnelles** : Saturne projette son ombre courbe sur ses anneaux et les anneaux projettent leurs bandes nettes sur les nuages de la planète.
+- **Champ d'étoiles profond** : étoiles 3D cellulaires aux couleurs de corps noir (`3600 K`–`9500 K`), totalement occultées derrière Saturne et les anneaux denses.
+
+## Soleil plasma & Lens Flare anamorphique
+
+- **Disque solaire** : granulation convective animée, filaments magnétiques, assombrissement au limbe d'Eddington et couronne maîtrisée.
+- **Lens Flare (`shaders/include/sky/lens_flare.glsl`)** : intégré dans `c1_blend_layers.fsh` avec aigrettes horizontales anamorphiques, orbes chromatiques RGB et anneaux de diffraction. L'occlusion temps réel via `depthtex0` masque proprement le flare derrière les piliers d'obsidienne et les îles.
+- Réglable via `END_LENS_FLARE` et `END_LENS_FLARE_INTENSITY`.
+
+## Système solaire & Éclipses planétaires
+
+Active ou désactive les planètes et leurs trajectoires képlériennes avec `END_PLANETS` et `END_ORBITS` :
+
+- **7 planètes supplémentaires** : Mercure, Vénus, Terre (avec Lune & limbe de Rayleigh), Mars, Jupiter (Grande Tache Rouge), Uranus et Neptune, chacune avec phases lumineuses réalistes.
+- **Orbites elliptiques** : tracés fins anti-aliasés avec vitesses configurables (`SATURN_REVOLUTION_TIME`, `PLANETS_REVOLUTION_TIME`).
+- **Éclipses solaires réelles** : les planètes intérieures (Mercure, Vénus, Terre + Lune) transitent périodiquement devant le soleil et atténuent la lumière directe de l'End.
+
+### Luminosité en éclipse (`v0.2.1`)
+
+Pour éviter que l'End ne devienne trop sombre pendant une éclipse totale, la **`v0.2.1`** ajoute :
+
+- **`END_ECLIPSE_AMBIENT`** (défaut `0.85`, plage `0.10`–`1.00`) : part minimale de lumière ambiante conservée pendant une éclipse totale.
+- **Ambiance de l'End éclaircie par défaut** : `END_AMBIENT_R=0.55`, `END_AMBIENT_G=0.60`, `END_AMBIENT_B=0.85`, `END_AMBIENT_I=0.35`.
+- **Éclairage directionnel de l'End** : préserve le relief 3D des faces de blocs dans l'ombre et pendant les éclipses (`diffuse_lighting.glsl`).

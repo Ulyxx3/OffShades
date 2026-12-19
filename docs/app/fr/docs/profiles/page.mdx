@@ -1,0 +1,49 @@
+import { Callout } from 'nextra/components'
+
+# Profils & Performances
+
+OffShades propose **4 profils intégrés** définis dans `shaders/shaders.properties`, correspondant à `INFO=0..3`.
+
+## Comparatif des profils
+
+Les valeurs ci-dessous proviennent directement de `shaders/shaders.properties` :
+
+| Réglage | Potato (`INFO=0`) | Medium (`INFO=1`) | High (`INFO=2`) | Extreme (`INFO=3`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `shadowMapResolution` | `1024` | `2048` | `2048` | `4096` |
+| `shadowDistance` | `64.0` | `128.0` | `192.0` | `384.0` |
+| `SHADOW_VPS` (pénombre douce) | Off | On | On | On |
+| `SHADOW_SSRT` (ombres de contact) | Off | Off | On (`10` pas) | On (`16` pas) |
+| `ENTITY_SHADOWS` | Off | On | On | On |
+| `BLOCK_ENTITY_SHADOWS` | Off | Off | Off | On |
+| `ENVIRONMENT_REFLECTIONS` | Off | On | On | On (`SSR_RAY_COUNT=8`) |
+| `SHADER_AO` | SSAO (`6` pas) | SSAO (`12` pas) | GTAO (`2×3`) | GTAO (`4×4`) |
+| `VL` (brouillard volumétrique OW) | Off | On | On | On |
+| `CREPUSCULAR_RAYS` | Off | Off | On | On |
+| `LPV_VL` (rayons colorés LPV) | Off | Off | Off | On (`32` pas) |
+| `CLOUD_SAMPLES` | `8` | `14` | `18` | `28` |
+| `CLOUD_SHADOWS` | Off | On | On | On |
+| `WATER_BUMPINESS` | `0.50` | `0.75` | `1.00` | `1.00` |
+| `WATER_CAUSTICS_INTENSITY` | `0.50` | `1.00` | `1.00` | `1.50` |
+| `WATER_REFRACTION` | Off | On | On | On |
+| `WATER_FOAM` | Off | On | On | On |
+| `NETHER_VL` (fumée 3D) | Off | Off | On (`18` pas) | On (`28` pas) |
+| `COLORED_LIGHTS` (LPV) | Off | Off | On (`128`) | On (`256`) |
+| `END_LENS_FLARE` | Off | On | On | On |
+| `END_ORBITS` / `END_PLANETS` | Off / Off | On / Off | On / On | On / On |
+| `POM` (Parallax Occlusion) | Off | Off | Off | On |
+| `BLOOM_INTENSITY` | `0.75` | `1.00` | `1.00` | `1.00` |
+
+## Meilleurs leviers de performance
+
+Pour gagner des FPS tout en restant en **High** ou **Medium**, commence par ajuster :
+
+1. **`shadowDistance` & `shadowMapResolution`** : passer `shadowDistance` de `192` à `128` ou `96` réduit fortement le coût vertex dans les biomes denses.
+2. **`COLORED_LIGHTS` & `VOXEL_VOLUME_SIZE`** : la propagation voxel (`lpv/floodfill.csh`) coûte du temps GPU chaque frame ; désactive-la ou reste à `128` sur GPU milieu de gamme.
+3. **`SHADER_AO`** : passer de **GTAO** (`2`) à **SSAO** (`1`) ou réduire `GTAO_SLICES` libère de la bande passante fragment.
+4. **`NETHER_VL` / `LPV_VL`** : baisse `NETHER_SMOKE_STEPS` ou `LPV_VL_STEPS` si les passes de brouillard pèsent.
+5. **`TAAU` (Upscaling temporel)** : active `TAAU` et baisse `TAAU_RENDER_SCALE` dans **Post-traitement** pour un gain FPS net.
+
+<Callout type="tip">
+  **Compromis idéal :** Pars du profil **Medium** et active sélectivement `COLORED_LIGHTS` (`VOXEL_VOLUME_SIZE=128`) ou `NETHER_VL` selon ta marge GPU.
+</Callout>

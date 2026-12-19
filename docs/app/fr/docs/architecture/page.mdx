@@ -1,0 +1,85 @@
+# Architecture du Pipeline
+
+OffShades repose sur un pipeline différé modulaire **Photon v1.3b**, avec des points d'entrée par dimension et des modules GLSL partagés.
+
+## Arborescence principale
+
+```text
+OffShades/
+├── pack.mcmeta
+├── LICENSE
+├── README.md
+└── shaders/
+    ├── settings.glsl         # Réglages & sliders configurables
+    ├── shaders.properties    # Profils, menus GUI, buffers, blending, features
+    ├── block.properties      # IDs matériaux/vent/émissifs des blocs
+    ├── entity.properties     # IDs des entités
+    ├── item.properties       # IDs d'éclairage tenu en main
+    ├── image/                # Textures d'animation & nuages (incl. cloud-water.png)
+    ├── lang/                 # 9 fichiers de traduction (en_US, fr_FR, ...)
+    ├── include/              # Modules GLSL partagés
+    │   ├── fog/              # OW analytique/raymarché, water_fog_vl, nether_fog_vl, end_fog_vl
+    │   ├── lighting/         # AO (SSAO/GTAO), BSDF, ombres (PCSS/SSRT), LPV, couleurs
+    │   ├── sky/              # clouds_reimagined, end_cosmic_sky, lens_flare, atmosphère
+    │   ├── surface/          # Vagues, normales, matériaux
+    │   ├── post_processing/  # Color grading, bloom, tonemaps
+    │   ├── utility/          # Maths, espaces colorimétriques, encodage
+    │   ├── vertex/           # Animations vertex & vent
+    │   └── weather/          # Variation météo dynamique
+    ├── program/              # Étapes de rendu (.vsh/.fsh/.csh)
+    │   └── lpv/              # setup.csh & floodfill.csh
+    ├── world0/               # Points d'entrée Overworld
+    ├── world-1/              # Points d'entrée Nether (WORLD_NETHER)
+    └── world1/               # Points d'entrée End (WORLD_END)
+```
+
+## Ordre des passes de rendu
+
+```text
+Passe d'ombres (Shadow Pass)
+  └── shadow.vsh / shadow.fsh (profondeur, ombres colorées, caustiques)
+
+Compute Voxel / LPV (si COLORED_LIGHTS est actif sous Iris)
+  └── lpv/setup.csh → lpv/floodfill.csh
+
+Géométrie (GBuffers)
+  ├── gbuffers_all_solid        (terrain, entités, lave procédurale du Nether)
+  ├── gbuffers_all_translucent  (eau, verre, translucides)
+  ├── gbuffers_armor_glint      (compatible MC 26.1+)
+  ├── gbuffers_damagedblock     (chemin colortex13 MC 26.3+)
+  ├── gbuffers_basic / skytextured / weather
+  ├── dh_terrain / dh_water     (Distant Horizons)
+  └── voxy_opaque / voxy_translucent (Voxy)
+
+Passes différées (Deferred)
+  ├── d0_sky_map                (carte de reflets ciel & nuages)
+  ├── p0_clouds_prep            (préparation nuages)
+  ├── d1_clouds                 (nuages volumétriques Complementary Reimagined)
+  ├── d2_clouds_upscaling       (upscaling nuages)
+  ├── d3_ao                     (SSAO / GTAO)
+  ├── d4a_generate_sky_sh       (irradiance ciel en harmoniques sphériques)
+  └── d4_deferred_shading       (éclairage PBR, ombres, lisière de lave)
+
+Composition & Post-traitement
+  ├── c0_vl                     (brouillard volumétrique OW/Eau/Nether/End)
+  ├── c1_blend_layers           (translucides, brouillard eau, flou sous-marin, flare End)
+  ├── c2_dof                    (profondeur de champ)
+  ├── c3_taau_prep              (préparation TAAU)
+  ├── c4_taa_exposure           (TAA / TAAU + auto-exposition histogramme)
+  ├── c5..c10_bloom_downsample  (pyramide mip du bloom)
+  ├── c11_bloom_merge_buffers
+  ├── c12..c13_bloom_gaussian   (flou gaussien séparable)
+  ├── c14_color_grading         (bloom, boost Nether, Purkinje, tonemap, grading)
+  ├── c15_fxaa                  (FXAA)
+  ├── c16_motion_blur           (flou de mouvement)
+  ├── c17_copy_ao               (copie historique AO)
+  └── final                     (netteté CAS, sortie finale)
+```
+
+## Gardes de version Minecraft
+
+OffShades utilise des directives `#if MC_VERSION` pour maintenir la compatibilité :
+
+- `MC_VERSION >= 12102` — ajustements d'uniformes/rendu dans `shaders.properties`.
+- `MC_VERSION >= 260100` — compatibilité `gbuffers_armor_glint` et `gbuffers_skytextured`.
+- `MC_VERSION >= 260300` — render target `colortex13` et blending dédiés pour `gbuffers_damagedblock` (fissures de casse de bloc).

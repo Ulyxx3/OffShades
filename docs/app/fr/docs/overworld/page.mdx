@@ -1,0 +1,37 @@
+# Overworld, Ciel & Eau
+
+L'Overworld associe l'éclairage atmosphérique physique de **Photon v1.3b** aux nuages volumétriques et à l'eau claire semi-réaliste de **Complementary Reimagined**.
+
+![Coucher de soleil OffShades](/assets/sunset_original.png)
+
+## Ciel, Atmosphère & Météo
+
+- **Diffusion Rayleigh & Mie physique** : couchers de soleil chaleureux, bleus de jour propres et crépuscules équilibrés via `AIR_FOG_RAYLEIGH_*` et `AIR_FOG_MIE_*`.
+- **Météo & Biomes dynamiques** : `RANDOM_WEATHER_VARIATION` et `BIOME_WEATHER_VARIATION` adaptent la densité du brouillard, la teinte et le vent selon la température, l'humidité et le biome (Aride, Enneigé, Taïga, Jungle, Marais).
+- **Tempêtes de sable** : `DESERT_SANDSTORM` déclenche des tempêtes de poussière atmosphériques dans les déserts.
+- **Aurores & Arcs-en-ciel** : aurores polaires configurables (`AURORA_NORMAL`, `AURORA_SNOW`) avec éclairage réfléchi sur les nuages/sol, plus arcs-en-ciel après la pluie (`RAINBOWS`).
+- **Désaturation par temps de pluie** : la pluie atténue les godrays sous-marins et désature naturellement le ciel et le soleil.
+
+![Éclairage de jour OffShades](/assets/day.png)
+
+## Nuages cubiques volumétriques
+
+Intégrés dans `shaders/include/sky/clouds_reimagined.glsl` et rendus par `d1_clouds.fsh` :
+
+- **Identité cubique géométrique** : nuages légèrement volumétriques tout en restant fidèles à la silhouette voxel de Minecraft.
+- **Reflets synchronisés** : `d0_sky_map.fsh` (`colortex4`) projette les vrais nuages Reimagined sur l'eau et les surfaces spéculaires.
+- **Ombres de nuages en espace monde** : `cloud_shadows.glsl` évalue les ombres directement depuis `gaux4` (`cloud-water.png`), supprimant crénelage et tremblements en mouvement.
+
+Options principales : `VOLUMETRIC_CLOUDS`, `CLOUD_ALTITUDE`, `CLOUD_THICKNESS`, `CLOUD_ROUNDNESS`, `CLOUD_SPEED`, `CLOUD_SAMPLES`, `CLOUD_SHADOWS`, `CLOUD_SHADOWS_INTENSITY`.
+
+## Eau & Atmosphère sous-marine
+
+Inspirée de Complementary Reimagined tout en préservant des reflets nets :
+
+- **Vagues & Parallaxe** : ondulations multi-octaves (`WATER_BUMPINESS`, `WATER_SPEED_MULT`, `WATER_PARALLAX`), écume de contact (`WATER_FOAM`) et détail de texture vanilla sélectif (`WATER_TEXTURE`).
+- **Fenêtre de Snell** : vue vers le ciel animée et réfractée depuis sous l'eau, sans dédoublement ni ghosting des entités.
+- **Réflexions & Réfraction** : reflets SSR nets (`ENVIRONMENT_REFLECTIONS`), réfraction du fond (`WATER_REFRACTION`) et restitution fidèle des couleurs sans voile terne.
+- **Caustiques & Godrays sous-marins** : caustiques animées projetées sur le fond (`shadow.fsh`, `WATER_CAUSTICS`) et puits de lumière volumétriques (`water_fog_vl.glsl`).
+- **Flou sous-marin (`v0.2.1`)** : nouveau slider `WATER_UNDERWATER_BLUR` (défaut `0.15`) appliquant un flou atmosphérique progressif avec la distance sous l'eau (`0.00` désactive le flou).
+
+![Eau des Lush Caves OffShades](/assets/lush_cave.png)

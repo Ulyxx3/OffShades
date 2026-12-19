@@ -1,0 +1,32 @@
+{
+  "name": "offshades-docs",
+  "author": "Ulyxx3",
+  "type": "module",
+  "private": true,
+  "homepage": "https://ulyxx3.github.io/OffShades",
+  "overrides": {
+    "zod": "4.3.6"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "postbuild": "pagefind --site out --output-path out/_pagefind"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.564.0",
+    "next": "16.1.6",
+    "nextra": "^4.6.1",
+    "nextra-theme-docs": "^4.6.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/node": "^25.2.3",
+    "@types/react": "^19.2.14",
+    "pagefind": "^1.4.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.8.2"
+  }
+}

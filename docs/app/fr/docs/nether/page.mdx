@@ -1,0 +1,38 @@
+# Le Nether
+
+Le Nether (`world-1` / `WORLD_NETHER`) s'inspire de **Solas Shader V3.7b** et reste totalement isolé sous `#ifdef WORLD_NETHER` afin de ne jamais impacter l'Overworld.
+
+![Nether Warped Forest & Fortress OffShades](/assets/nether_forest_and_fortress.png)
+
+## Atmosphère dynamique par biome
+
+OffShades extrait dynamiquement l'identité chromatique depuis `fogColor` (normalisation racine 8e) pour donner à chacun des 5 biomes une ambiance marquée :
+
+| Biome | Palette visuelle |
+| :--- | :--- |
+| **Nether Wastes** | Rouge-orangé volcanique chaud |
+| **Crimson Forest** | Rouge carmin profond |
+| **Warped Forest** | Cyan et sarcelle spectral éclatant |
+| **Soul Sand Valley** | Bleu glacé pâle et brume fantomatique |
+| **Basalt Deltas** | Gris cendreux dense et sombre |
+
+Désactive `NETHER_USE_BIOME_COLOR` si tu préfères une teinte fixe personnalisée via `NETHER_R`, `NETHER_G`, `NETHER_B`, `NETHER_I` et `NETHER_S`.
+
+## Fumée & Brouillard volumétrique 3D
+
+Implémenté dans `shaders/include/fog/nether_fog_vl.glsl` et appelé depuis `c0_vl.fsh` :
+
+- Volutes de fumée 3D en raymarching échantillonnées sur `noisetex` avec vent convectif.
+- Inscattering réactif au biome couplé au `bloomy_fog` dans `c1_blend_layers.fsh`.
+- Paramètres :
+  - `NETHER_VL` (activé dans les profils **High** et **Extreme**)
+  - `NETHER_SMOKE_STEPS` (`6`–`32`, défaut `18`)
+  - `NETHER_SMOKE_STRENGTH` (`0.00`–`2.00`, défaut `1.00`)
+  - `NETHER_SMOKE_SPEED` (`0.20`–`3.00`, défaut `1.00`)
+  - `NETHER_FOG_INTENSITY` (`0.00`–`2.00`, défaut `1.00`)
+
+## Lave procédurale & Rivages incandescents
+
+- **Double courant croisé** : lave procédurale tourbillonnante dans `gbuffers_all_solid.fsh`, modulée selon l'échelle (lacs calmes et dorés vs cascades contrastées et rapides).
+- **Lisière rocheuse 3D incandescente** : détection screen-space dans `d4_deferred_shading.fsh` ajoutant une bordure de 4 pixels contre la roche — fonctionnelle sur les lacs horizontaux **et** les cascades verticales, avec validation de profondeur 3D pour éviter les faux liserés au premier plan.
+- **Émissifs calibrés** : boost de bloom ciblé (`0.20 * BLOOM_INTENSITY` dans `c14_color_grading.fsh`) mettant en valeur magma, shroomlights, feu, lanternes/torches des âmes et champignons sans brûler l'image.

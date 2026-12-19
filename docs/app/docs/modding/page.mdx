@@ -1,0 +1,49 @@
+# Block Properties & Localization
+
+OffShades uses standard Iris/OptiFine property files so modpack authors and players can add custom block support or translations without editing GLSL code.
+
+## Adding Modded Blocks (`shaders/block.properties`)
+
+Open `shaders/block.properties` to assign block IDs for special shader behaviors:
+
+### Waving Foliage
+
+| Category ID | Behavior |
+| :---: | :--- |
+| `10016` | Lower half of tall plants (or anchored bottom swaying) |
+| `10017` | Upper half of tall plants |
+| `10018` | Ground plants, flowers, and crops |
+| `10019` | Leaf blocks (gentle canopy wind sway) |
+
+Add a namespaced block ID separated by a space on the matching line, for example:
+
+```properties
+block.10018 = minecraft:short_grass mymod:custom_flower
+```
+
+Other property files in `shaders/`:
+
+- **`shaders/entity.properties`** — entity material/emissive classification.
+- **`shaders/item.properties`** — handheld dynamic light colors and emissive items (used by `HANDHELD_LIGHTING` and `COLORED_LIGHTS`).
+
+## Localization (`shaders/lang/`)
+
+OffShades includes **9 language files**:
+
+| Locale | File |
+| :--- | :--- |
+| English (US) | `shaders/lang/en_US.lang` |
+| French (FR) | `shaders/lang/fr_FR.lang` |
+| Spanish (MX) | `shaders/lang/es_MX.lang` |
+| Estonian (EE) | `shaders/lang/et_EE.lang` |
+| Italian (IT) | `shaders/lang/it_IT.lang` |
+| Dutch (NL) | `shaders/lang/nl_NL.lang` |
+| Russian (RU) | `shaders/lang/ru_RU.lang` |
+| Chinese (Simplified) | `shaders/lang/zh_CN.lang` |
+| Chinese (Traditional) | `shaders/lang/zh_TW.lang` |
+
+To update or add translations:
+
+1. Copy missing keys from `shaders/lang/en_US.lang`.
+2. Translate `option.<KEY>`, `option.<KEY>.comment`, and `value.<KEY>.<VAL>`.
+3. Open a pull request on [GitHub](https://github.com/Ulyxx3/OffShades).

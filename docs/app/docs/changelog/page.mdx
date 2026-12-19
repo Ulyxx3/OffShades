@@ -1,0 +1,38 @@
+# Changelog & Licensing
+
+## Releases
+
+### v0.2.1 *(Latest)*
+
+- **Minecraft 26.3+ Block Damage Overlay**: Added `MC_VERSION >= 260300` rendering path and blend configuration for `gbuffers_damagedblock` (`colortex13`), fixing block-breaking crack overlays on newer Minecraft versions.
+- **End Lighting & Eclipse Visibility**:
+  - Added **Eclipse Brightness** (`END_ECLIPSE_AMBIENT`, default `0.85`) to control minimum ambient lighting preserved during total solar eclipses in the End.
+  - Brightened default End ambient color and intensity (`END_AMBIENT_R/G/B/I`: `0.55 / 0.60 / 0.85 / 0.35`).
+  - Applied directional shading to End skylight to preserve 3D block face readability in shadows and during eclipses.
+- **Underwater Blur**: Added **Underwater Blur** (`WATER_UNDERWATER_BLUR`, default `0.15`) to adjust progressive distance-based underwater bloom blur (`0.00` disables blur).
+- **Localization**: Added `en_US` and `fr_FR` translations, tooltips, and menu sliders for the new settings.
+- **Licensing**: Replaced `GPL-3.0` with a Custom Multi-License respecting all upstream shader authors.
+
+[Full Changelog on GitHub (0.2...0.2.1)](https://github.com/Ulyxx3/OffShades/compare/0.2...0.2.1)
+
+### v0.2
+
+- Settings presets (`Potato`, `Medium`, `High`, `Extreme`) and bug fixes.
+- Full Overworld (Photon + Complementary Reimagined clouds/water), Nether (Solas-inspired), and End (IterationT-inspired solar system) integrations.
+
+### 0.2_alpha
+
+- Early public alpha milestone.
+
+---
+
+## License & Upstream Credits
+
+OffShades is a composite derivative shaderpack distributed under a **Custom Multi-License** respecting all upstream authors:
+
+- **[Photon Shaders](https://github.com/RRe36/PhotonShader)** — Copyright © 2021–2025 Benjamin Stott ("SixthSurge") (Photon Shaders License Agreement)
+- **[Complementary Reimagined](https://www.complementary.dev/)** — Copyright © EminGT (Complementary License Agreement 1.7)
+- **[Solas Shader](https://modrinth.com/shader/solas-shader)** — Copyright © Septonious (All Rights Reserved)
+- Original modifications, integrations, and documentation by **Ulyxx3**.
+
+See the full legal terms in [LICENSE on GitHub](https://github.com/Ulyxx3/OffShades/blob/main/LICENSE).

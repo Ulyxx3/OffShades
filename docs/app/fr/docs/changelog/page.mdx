@@ -1,0 +1,38 @@
+# Changelog & Licence
+
+## Versions publiées
+
+### v0.2.1 *(Dernière)*
+
+- **Overlay de casse de bloc Minecraft 26.3+** : ajout du chemin de rendu `MC_VERSION >= 260300` et du blending sur `colortex13` pour `gbuffers_damagedblock`.
+- **Éclairage de l'End & Éclipses** :
+  - Ajout de **Luminosité en Éclipse** (`END_ECLIPSE_AMBIENT`, défaut `0.85`) contrôlant l'ambiance minimale conservée pendant une éclipse totale.
+  - Ambiance de l'End éclaircie par défaut (`END_AMBIENT_R/G/B/I` : `0.55 / 0.60 / 0.85 / 0.35`).
+  - Éclairage directionnel appliqué au skylight de l'End pour conserver la lisibilité 3D des faces de blocs.
+- **Flou sous-marin** : ajout de **Flou Sous-Marin** (`WATER_UNDERWATER_BLUR`, défaut `0.15`), progressif avec la distance (`0.00` désactive le flou).
+- **Traductions** : ajouts `en_US` et `fr_FR` et sliders de menu pour les nouvelles options.
+- **Licence** : remplacement de `GPL-3.0` par une licence custom multi-auteurs respectant tous les auteurs originaux.
+
+[Changelog complet sur GitHub (0.2...0.2.1)](https://github.com/Ulyxx3/OffShades/compare/0.2...0.2.1)
+
+### v0.2
+
+- Profils de réglages (`Potato`, `Medium`, `High`, `Extreme`) et corrections de bugs.
+- Intégrations complètes Overworld (Photon + nuages/eau Complementary Reimagined), Nether (inspiré de Solas) et End (système solaire inspiré d'IterationT).
+
+### 0.2_alpha
+
+- Première version alpha publique.
+
+---
+
+## Licence & Crédits
+
+OffShades est un shaderpack dérivé composite distribué sous une **Licence Custom Multi-Auteurs** respectant chaque projet amont :
+
+- **[Photon Shaders](https://github.com/RRe36/PhotonShader)** — Copyright © 2021–2025 Benjamin Stott (« SixthSurge ») (Photon Shaders License Agreement)
+- **[Complementary Reimagined](https://www.complementary.dev/)** — Copyright © EminGT (Complementary License Agreement 1.7)
+- **[Solas Shader](https://modrinth.com/shader/solas-shader)** — Copyright © Septonious (All Rights Reserved)
+- Modifications originales, intégrations et documentation par **Ulyxx3**.
+
+Voir les termes complets dans [LICENSE sur GitHub](https://github.com/Ulyxx3/OffShades/blob/main/LICENSE).

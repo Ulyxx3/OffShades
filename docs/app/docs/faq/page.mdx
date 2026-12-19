@@ -1,0 +1,33 @@
+# FAQ & Troubleshooting
+
+## Why aren't Colored Lights (LPV) working?
+
+Voxel floodfill colored lighting (`COLORED_LIGHTS`) relies on Iris's `CUSTOM_IMAGES` feature. Make sure you are running **Iris Shaders 1.7+** (OptiFine does not support this feature) and select the **High** or **Extreme** profile (or enable it under `Lighting` → `Colored Lights`).
+
+## How do I remove the blur while underwater?
+
+In **v0.2.1+**, open `Shader Pack Settings` → `Water` and set **Underwater Blur** (`WATER_UNDERWATER_BLUR`) to **`0.00`**.
+
+## The End looks too dark during a solar eclipse. How do I brighten it?
+
+Open `Shader Pack Settings` → `End` and raise **Eclipse Brightness** (`END_ECLIPSE_AMBIENT`). The default in **v0.2.1** is `0.85` (85% minimum ambient lighting preserved during a total eclipse). You can also increase `END_AMBIENT_I` under `End` → `Light End`.
+
+## Block-breaking cracks look wrong on Minecraft 26.3+
+
+Update to **OffShades v0.2.1** or newer. It adds a dedicated `MC_VERSION >= 260300` render path and blend configuration on `colortex13` for `gbuffers_damagedblock`.
+
+## How do I fix jagged transitions with Distant Horizons?
+
+Under `Shader Pack Settings` → `Misc` → `Distant Horizons`, adjust `DH_OVERDRAW_DISTANCE` and `DH_OVERDRAW_FADE_LENGTH`, and keep `NOISE_ON_DH_TERRAIN` enabled so LOD blocks blend naturally with vanilla chunks.
+
+## My FPS is low on High or Extreme. What should I tweak first?
+
+1. Switch to the **Medium** profile.
+2. Lower `shadowDistance` (`192` → `128` or `96`).
+3. Disable `COLORED_LIGHTS` or lower `VOXEL_VOLUME_SIZE` to `128`.
+4. Switch `SHADER_AO` from **GTAO** to **SSAO**.
+5. Enable `TAAU` under `Post-Processing` with a lower `TAAU_RENDER_SCALE` (e.g. `0.75` or `0.67`).
+
+## Where can I report a bug?
+
+Open an issue on the [OffShades GitHub Issues](https://github.com/Ulyxx3/OffShades/issues) page with your Minecraft version, Iris/OptiFine version, GPU model, active profile, and a screenshot if visual.

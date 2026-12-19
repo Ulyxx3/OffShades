@@ -1,0 +1,38 @@
+# The Nether
+
+The Nether (`world-1` / `WORLD_NETHER`) is inspired by **Solas Shader V3.7b** and completely isolated under `#ifdef WORLD_NETHER` so it never affects Overworld lighting.
+
+![OffShades Nether Warped Forest & Fortress](/assets/nether_forest_and_fortress.png)
+
+## Dynamic Per-Biome Atmosphere
+
+OffShades extracts chromatic identity dynamically from Minecraft's `fogColor` (8th-root normalization) to give each of the 5 Nether biomes a vivid atmosphere:
+
+| Biome | Visual Palette |
+| :--- | :--- |
+| **Nether Wastes** | Warm volcanic orange-red |
+| **Crimson Forest** | Deep crimson & blood red |
+| **Warped Forest** | Vivid spectral cyan & teal |
+| **Soul Sand Valley** | Pale icy blue ghostly mist |
+| **Basalt Deltas** | Dense ashy dark gray |
+
+Toggle `NETHER_USE_BIOME_COLOR` off if you prefer a custom static tint using `NETHER_R`, `NETHER_G`, `NETHER_B`, `NETHER_I`, and `NETHER_S`.
+
+## 3D Volumetric Smoke & Fog
+
+Implemented in `shaders/include/fog/nether_fog_vl.glsl` and invoked from `c0_vl.fsh`:
+
+- Raymarched 3D drifting smoke plumes sampled from `noisetex` with convective wind motion.
+- Biome-reactive inscattering coupled into `bloomy_fog` in `c1_blend_layers.fsh`.
+- Configurable via:
+  - `NETHER_VL` (enabled in **High** and **Extreme** profiles)
+  - `NETHER_SMOKE_STEPS` (`6`–`32`, default `18`)
+  - `NETHER_SMOKE_STRENGTH` (`0.00`–`2.00`, default `1.00`)
+  - `NETHER_SMOKE_SPEED` (`0.20`–`3.00`, default `1.00`)
+  - `NETHER_FOG_INTENSITY` (`0.00`–`2.00`, default `1.00`)
+
+## Procedural Lava & Glowing Shorelines
+
+- **Dual Cross-Current Flow**: Procedural swirling lava in `gbuffers_all_solid.fsh`, modulated by flow scale (calmer golden lakes vs fast high-contrast cascades).
+- **3D Glowing Shoreline Crust**: Screen-space edge detection in `d4_deferred_shading.fsh` adds an incandescent 4-pixel border where lava meets solid rock — working on horizontal lakes **and** vertical cascades, with 3D depth validation so foreground blocks never get false rim glow.
+- **Emissive Calibration**: Targeted bloom boost (`0.20 * BLOOM_INTENSITY` in `c14_color_grading.fsh`) enhances magma blocks, shroomlights, fire, soul lanterns/torches, and crimson/warped fungi without washing out highlights.

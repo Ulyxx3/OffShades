@@ -1,0 +1,33 @@
+# FAQ & Dépannage
+
+## Pourquoi les lumières colorées (LPV) ne fonctionnent-elles pas ?
+
+L'éclairage volumétrique coloré (`COLORED_LIGHTS`) dépend de la fonctionnalité `CUSTOM_IMAGES` d'Iris. Assure-toi d'utiliser **Iris Shaders 1.7+** (non supporté par OptiFine) et active le profil **High** ou **Extreme** (ou coche l'option dans `Éclairage` → `Colored Lights`).
+
+## Comment désactiver le flou sous l'eau ?
+
+Depuis la **v0.2.1**, ouvre `Paramètres du pack` → `Eau` et règle **Flou Sous-Marin** (`WATER_UNDERWATER_BLUR`) sur **`0.00`**.
+
+## L'End est trop sombre pendant une éclipse solaire. Comment l'éclaircir ?
+
+Ouvre `Paramètres du pack` → `End` et augmente **Luminosité en Éclipse** (`END_ECLIPSE_AMBIENT`). La valeur par défaut en **v0.2.1** est `0.85` (85 % de la lumière ambiante conservée pendant une éclipse totale). Tu peux aussi monter `END_AMBIENT_I` dans `End` → `Light End`.
+
+## Les fissures de casse de bloc sont cassées sur Minecraft 26.3+
+
+Passe à **OffShades v0.2.1** ou plus récent : un chemin de rendu dédié `MC_VERSION >= 260300` sur `colortex13` a été ajouté pour `gbuffers_damagedblock`.
+
+## Comment adoucir la transition avec Distant Horizons ?
+
+Dans `Paramètres du pack` → `Divers` → `Distant Horizons`, ajuste `DH_OVERDRAW_DISTANCE` et `DH_OVERDRAW_FADE_LENGTH`, et garde `NOISE_ON_DH_TERRAIN` activé pour fondre naturellement les LODs lointains avec le terrain vanilla.
+
+## Mes FPS sont bas en High ou Extreme, que régler en premier ?
+
+1. Passe sur le profil **Medium**.
+2. Baisse `shadowDistance` (`192` → `128` ou `96`).
+3. Désactive `COLORED_LIGHTS` ou passe `VOXEL_VOLUME_SIZE` à `128`.
+4. Passe `SHADER_AO` de **GTAO** à **SSAO**.
+5. Active `TAAU` dans `Post-traitement` avec un `TAAU_RENDER_SCALE` plus bas (ex. `0.75` ou `0.67`).
+
+## Où signaler un bug ?
+
+Ouvre une issue sur [OffShades GitHub Issues](https://github.com/Ulyxx3/OffShades/issues) en précisant ta version de Minecraft, d'Iris/OptiFine, ton GPU, le profil actif et une capture d'écran si le bug est visuel.

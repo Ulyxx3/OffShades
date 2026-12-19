@@ -1,0 +1,14 @@
+# Include docs/ and Markdown/MDX files in GitHub language statistics
+docs/** linguist-documentation=false
+docs/** linguist-vendored=false
+
+*.md linguist-documentation=false
+*.md linguist-detectable=true
+
+*.mdx linguist-documentation=false
+*.mdx linguist-detectable=true
+*.mdx linguist-language=Markdown
+
+# Exclude generated lockfiles and Next.js build output from language stats
+package-lock.json linguist-generated=true
+**/package-lock.json linguist-generated=true
